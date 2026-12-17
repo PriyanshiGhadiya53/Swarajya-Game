@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Noto Sans Devanagari', 'Noto Sans Gujarati', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+
+    --color-bg: #101C2C;
+    --color-landscape: #253F3B;
+    --color-fort: #C69A62;
+    --color-saffron: #F29B38;
+    --color-warrior: #247C69;
+    --color-enemy: #B93D43;
+    --color-special: #55C8E8;
+    --color-text: #E8D8B8;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at 50% 0%, #192d44 0%, #101C2C 58%, #0a121d 100%);
+    color: #E8D8B8;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Royal Navy + Sandstone Glassmorphism */
+.royal-glass {
+  background: linear-gradient(155deg, rgba(20, 35, 54, 0.88), rgba(13, 24, 38, 0.94));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(198, 154, 98, 0.34);
+  box-shadow:
+    0 20px 50px rgba(4, 9, 16, 0.72),
+    inset 0 1px 0 rgba(232, 216, 184, 0.12);
+}
+
+.royal-card {
+  background: linear-gradient(160deg, rgba(26, 46, 68, 0.72), rgba(15, 28, 44, 0.88));
+  border: 1px solid rgba(198, 154, 98, 0.26);
+  box-shadow: inset 0 1px 0 rgba(232, 216, 184, 0.08);
+}
+
+/* Adaptive Mobile Landscape Cockpit (Android / iPhone rotated horizontally) */
+.game-stage-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.landscape-left-rail,
+.landscape-right-rail {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1023px) {
+  .game-shell {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .game-hud-banner {
+    display: none;
+  }
+
+  .game-stage-grid {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr) 124px;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+  }
+
+  .game-canvas-frame {
+    width: min(100%, calc((100dvh - 82px) * 1.4285)) !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .game-canvas-el {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .portrait-bottom-deck {
+    display: none !important;
+  }
+
+  .landscape-left-rail,
+  .landscape-right-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    justify-content: center;
+  }
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(242, 155, 56, 0.32), inset 0 1px 0 rgba(232, 216, 184, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(242, 155, 56, 0.56), inset 0 1px 0 rgba(232, 216, 184, 0.5);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(24px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes bannerPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes victoryConfetti {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.6s ease-in-out infinite;
+}
+
+.animate-banner-pop {
+  animation: bannerPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(232, 216, 184, 0.28), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.shimmer-btn:hover::after {
+  animation: shimmerSweep 0.9s ease;
+}
+
+/* Reduced motion override */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
